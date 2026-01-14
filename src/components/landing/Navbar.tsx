@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import CowrieIcon from "@/components/ui/CowrieIcon";
 
 export const Navbar = () => {
@@ -47,8 +48,8 @@ export const Navbar = () => {
             <Button variant="ghost" size="sm">
               Sign In
             </Button>
-            <Button size="sm">
-              Start Learning
+            <Button size="sm" asChild>
+              <Link to="/onboarding">Start Learning</Link>
             </Button>
           </div>
 
@@ -85,8 +86,8 @@ export const Navbar = () => {
                 <Button variant="outline" size="sm" className="w-full">
                   Sign In
                 </Button>
-                <Button size="sm" className="w-full">
-                  Start Learning
+                <Button size="sm" className="w-full" asChild>
+                  <Link to="/onboarding">Start Learning</Link>
                 </Button>
               </div>
             </div>
