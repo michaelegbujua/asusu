@@ -45,8 +45,8 @@ export const Navbar = () => {
 
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm">
-              Sign In
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/auth">Sign In</Link>
             </Button>
             <Button size="sm" asChild>
               <Link to="/onboarding">Start Learning</Link>
@@ -83,8 +83,8 @@ export const Navbar = () => {
                 </a>
               ))}
               <div className="flex flex-col gap-2 mt-4 px-4">
-                <Button variant="outline" size="sm" className="w-full">
-                  Sign In
+                <Button variant="outline" size="sm" className="w-full" asChild>
+                  <Link to="/auth">Sign In</Link>
                 </Button>
                 <Button size="sm" className="w-full" asChild>
                   <Link to="/onboarding">Start Learning</Link>
