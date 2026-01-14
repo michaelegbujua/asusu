@@ -14,16 +14,359 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      culture_content: {
+        Row: {
+          audio_url: string | null
+          content: string
+          created_at: string
+          id: string
+          image_url: string | null
+          is_published: boolean | null
+          language_id: string
+          title: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          audio_url?: string | null
+          content: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_published?: boolean | null
+          language_id: string
+          title: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          audio_url?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_published?: boolean | null
+          language_id?: string
+          title?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "culture_content_language_id_fkey"
+            columns: ["language_id"]
+            isOneToOne: false
+            referencedRelation: "languages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      languages: {
+        Row: {
+          country: string
+          created_at: string
+          difficulty: Database["public"]["Enums"]["difficulty_level"] | null
+          flag: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          native_name: string
+          region: string
+          speakers: string | null
+          tribes: string[] | null
+        }
+        Insert: {
+          country: string
+          created_at?: string
+          difficulty?: Database["public"]["Enums"]["difficulty_level"] | null
+          flag?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          native_name: string
+          region: string
+          speakers?: string | null
+          tribes?: string[] | null
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          difficulty?: Database["public"]["Enums"]["difficulty_level"] | null
+          flag?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          native_name?: string
+          region?: string
+          speakers?: string | null
+          tribes?: string[] | null
+        }
+        Relationships: []
+      }
+      lessons: {
+        Row: {
+          created_at: string
+          description: string | null
+          difficulty: Database["public"]["Enums"]["difficulty_level"] | null
+          estimated_minutes: number | null
+          id: string
+          is_published: boolean | null
+          language_id: string
+          order_index: number | null
+          title: string
+          updated_at: string
+          xp_reward: number | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          difficulty?: Database["public"]["Enums"]["difficulty_level"] | null
+          estimated_minutes?: number | null
+          id?: string
+          is_published?: boolean | null
+          language_id: string
+          order_index?: number | null
+          title: string
+          updated_at?: string
+          xp_reward?: number | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          difficulty?: Database["public"]["Enums"]["difficulty_level"] | null
+          estimated_minutes?: number | null
+          id?: string
+          is_published?: boolean | null
+          language_id?: string
+          order_index?: number | null
+          title?: string
+          updated_at?: string
+          xp_reward?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lessons_language_id_fkey"
+            columns: ["language_id"]
+            isOneToOne: false
+            referencedRelation: "languages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          country_of_origin: string | null
+          created_at: string
+          daily_xp_goal: number | null
+          diaspora_country: string | null
+          display_name: string | null
+          email: string | null
+          id: string
+          learning_goal: Database["public"]["Enums"]["learning_goal"] | null
+          onboarding_completed: boolean | null
+          placement_score: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          country_of_origin?: string | null
+          created_at?: string
+          daily_xp_goal?: number | null
+          diaspora_country?: string | null
+          display_name?: string | null
+          email?: string | null
+          id?: string
+          learning_goal?: Database["public"]["Enums"]["learning_goal"] | null
+          onboarding_completed?: boolean | null
+          placement_score?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          country_of_origin?: string | null
+          created_at?: string
+          daily_xp_goal?: number | null
+          diaspora_country?: string | null
+          display_name?: string | null
+          email?: string | null
+          id?: string
+          learning_goal?: Database["public"]["Enums"]["learning_goal"] | null
+          onboarding_completed?: boolean | null
+          placement_score?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_languages: {
+        Row: {
+          created_at: string
+          current_level: Database["public"]["Enums"]["difficulty_level"] | null
+          id: string
+          is_primary: boolean | null
+          language_id: string
+          lessons_completed: number | null
+          updated_at: string
+          user_id: string
+          xp_earned: number | null
+        }
+        Insert: {
+          created_at?: string
+          current_level?: Database["public"]["Enums"]["difficulty_level"] | null
+          id?: string
+          is_primary?: boolean | null
+          language_id: string
+          lessons_completed?: number | null
+          updated_at?: string
+          user_id: string
+          xp_earned?: number | null
+        }
+        Update: {
+          created_at?: string
+          current_level?: Database["public"]["Enums"]["difficulty_level"] | null
+          id?: string
+          is_primary?: boolean | null
+          language_id?: string
+          lessons_completed?: number | null
+          updated_at?: string
+          user_id?: string
+          xp_earned?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_languages_language_id_fkey"
+            columns: ["language_id"]
+            isOneToOne: false
+            referencedRelation: "languages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_progress: {
+        Row: {
+          completed: boolean | null
+          completed_at: string | null
+          created_at: string
+          hearts_remaining: number | null
+          id: string
+          lesson_id: string
+          score: number | null
+          updated_at: string
+          user_id: string
+          xp_earned: number | null
+        }
+        Insert: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          hearts_remaining?: number | null
+          id?: string
+          lesson_id: string
+          score?: number | null
+          updated_at?: string
+          user_id: string
+          xp_earned?: number | null
+        }
+        Update: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          hearts_remaining?: number | null
+          id?: string
+          lesson_id?: string
+          score?: number | null
+          updated_at?: string
+          user_id?: string
+          xp_earned?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_progress_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_streaks: {
+        Row: {
+          created_at: string
+          current_streak: number | null
+          id: string
+          last_activity_date: string | null
+          longest_streak: number | null
+          total_lessons: number | null
+          total_xp: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_streak?: number | null
+          id?: string
+          last_activity_date?: string | null
+          longest_streak?: number | null
+          total_lessons?: number | null
+          total_xp?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_streak?: number | null
+          id?: string
+          last_activity_date?: string | null
+          longest_streak?: number | null
+          total_lessons?: number | null
+          total_xp?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_admin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "user" | "moderator" | "admin" | "superadmin"
+      difficulty_level: "beginner" | "elementary" | "intermediate" | "advanced"
+      learning_goal: "casual" | "regular" | "serious" | "intense"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +493,10 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["user", "moderator", "admin", "superadmin"],
+      difficulty_level: ["beginner", "elementary", "intermediate", "advanced"],
+      learning_goal: ["casual", "regular", "serious", "intense"],
+    },
   },
 } as const
