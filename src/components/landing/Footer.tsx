@@ -22,7 +22,7 @@ export const Footer = () => {
               className="flex items-center gap-2 mb-4"
             >
               <CowrieIcon size={28} />
-              <span className="font-display text-xl font-bold">Diaspora</span>
+              <span className="font-display text-xl font-bold">Asusu</span>
             </motion.div>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Reconnecting the African diaspora with heritage through language and culture.
@@ -52,7 +52,7 @@ export const Footer = () => {
         {/* Bottom */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2025 Diaspora Languages. All rights reserved.
+            © 2025 Asusu. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
