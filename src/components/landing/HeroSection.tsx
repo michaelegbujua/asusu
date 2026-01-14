@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Play, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import CowrieIcon from "@/components/ui/CowrieIcon";
 
 export const HeroSection = () => {
@@ -77,8 +78,8 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Button size="lg" className="text-lg px-8 py-6 shadow-lg shadow-primary/25">
-              Start Learning Free
+            <Button size="lg" className="text-lg px-8 py-6 shadow-lg shadow-primary/25" asChild>
+              <Link to="/onboarding">Start Learning Free</Link>
             </Button>
             <Button size="lg" variant="outline" className="text-lg px-8 py-6 gap-2">
               <Play className="w-5 h-5" />

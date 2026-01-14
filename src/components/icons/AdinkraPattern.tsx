@@ -1,11 +1,16 @@
 import { motion } from "framer-motion";
 
-interface AdinkraPatternProps {
+export type AdinkraSymbol = "sankofa" | "dwennimmen" | "gye-nyame" | "adinkrahene" | "gyeNyame";
+
+export interface AdinkraPatternProps {
   className?: string;
-  symbol?: "sankofa" | "dwennimmen" | "gye-nyame" | "adinkrahene";
+  symbol?: AdinkraSymbol;
+  size?: number;
 }
 
-export const AdinkraPattern = ({ className = "", symbol = "sankofa" }: AdinkraPatternProps) => {
+export const AdinkraPattern = ({ className = "", symbol = "sankofa", size = 48 }: AdinkraPatternProps) => {
+  // Map aliases to actual symbol keys
+  const symbolKey = symbol === "gyeNyame" ? "gye-nyame" : symbol;
   const symbols = {
     // Sankofa - "Go back and get it" - Learning from the past
     sankofa: (
@@ -43,8 +48,8 @@ export const AdinkraPattern = ({ className = "", symbol = "sankofa" }: AdinkraPa
 
   return (
     <motion.svg
-      width="48"
-      height="48"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +60,7 @@ export const AdinkraPattern = ({ className = "", symbol = "sankofa" }: AdinkraPa
       stroke="currentColor"
       strokeWidth="1.5"
     >
-      {symbols[symbol]}
+      {symbols[symbolKey as keyof typeof symbols]}
     </motion.svg>
   );
 };
