@@ -26,7 +26,7 @@ export const Navbar = () => {
           {/* Logo */}
           <a href="/" className="flex items-center gap-2">
             <CowrieIcon size={28} />
-            <span className="font-display text-xl font-bold">Diaspora</span>
+            <span className="font-display text-xl font-bold">Asusu</span>
           </a>
 
           {/* Desktop Navigation */}
