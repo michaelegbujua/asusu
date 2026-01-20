@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Smartphone } from "lucide-react";
 import CowrieIcon from "@/components/ui/CowrieIcon";
+import { Link } from "react-router-dom";
 
 export const CTASection = () => {
   return (
@@ -43,9 +44,12 @@ export const CTASection = () => {
             <Button 
               size="lg" 
               className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6 gap-2"
+              asChild
             >
-              Get Started Free
-              <ArrowRight className="w-5 h-5" />
+              <Link to="/onboarding">
+                Get Started Free
+                <ArrowRight className="w-5 h-5" />
+              </Link>
             </Button>
             <Button 
               size="lg" 
