@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Volume2, Check, X, ArrowRight } from "lucide-react";
 import CowrieIcon from "@/components/ui/CowrieIcon";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export const LessonPreview = () => {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -138,9 +139,11 @@ export const LessonPreview = () => {
             )}
 
             {/* Continue Button */}
-            <Button className="w-full gap-2" size="lg">
-              Continue Learning
-              <ArrowRight className="w-4 h-4" />
+            <Button className="w-full gap-2" size="lg" asChild>
+              <Link to="/onboarding">
+                Continue Learning
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </Button>
           </Card>
         </motion.div>
