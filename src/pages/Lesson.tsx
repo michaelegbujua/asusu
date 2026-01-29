@@ -269,24 +269,28 @@ const Lesson = () => {
                 <MultipleChoiceExercise
                   exercise={currentExercise}
                   onAnswer={handleAnswer}
+                  languageName={(lesson.languages as any)?.name}
                 />
               )}
               {currentExercise.type === "fill_blank" && (
                 <FillBlankExercise
                   exercise={currentExercise}
                   onAnswer={handleAnswer}
+                  languageName={(lesson.languages as any)?.name}
                 />
               )}
               {currentExercise.type === "matching" && (
                 <MatchingExercise
                   exercise={currentExercise}
                   onAnswer={handleAnswer}
+                  languageName={(lesson.languages as any)?.name}
                 />
               )}
               {currentExercise.type === "translation" && (
                 <TranslationExercise
                   exercise={currentExercise}
                   onAnswer={handleAnswer}
+                  languageName={(lesson.languages as any)?.name}
                 />
               )}
             </motion.div>

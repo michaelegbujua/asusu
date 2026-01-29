@@ -4,20 +4,30 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Lightbulb, Check, X } from "lucide-react";
 import type { Exercise } from "@/types/lesson";
+import { useTTS, getLanguageCode } from "@/hooks/useTTS";
+import { AudioButton } from "@/components/ui/AudioButton";
 
 interface FillBlankExerciseProps {
   exercise: Exercise;
   onAnswer: (isCorrect: boolean) => void;
+  languageName?: string;
 }
 
 export const FillBlankExercise = ({
   exercise,
   onAnswer,
+  languageName = "en",
 }: FillBlankExerciseProps) => {
   const [answer, setAnswer] = useState("");
   const [showHint, setShowHint] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
+  const { speak, isSpeaking, isSupported } = useTTS();
+  const langCode = getLanguageCode(languageName);
+
+  const handleSpeak = (text: string) => {
+    speak(text, { lang: langCode });
+  };
 
   const handleSubmit = () => {
     if (!answer.trim() || hasSubmitted) return;
@@ -46,13 +56,21 @@ export const FillBlankExercise = ({
 
   return (
     <div className="space-y-6">
-      <motion.h2
-        className="text-xl md:text-2xl font-display font-bold text-center"
+      <motion.div
+        className="flex items-center justify-center gap-2"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        {exercise.question}
-      </motion.h2>
+        <h2 className="text-xl md:text-2xl font-display font-bold text-center">
+          {exercise.question}
+        </h2>
+        <AudioButton
+          onClick={() => handleSpeak(exercise.question)}
+          isSpeaking={isSpeaking}
+          isSupported={isSupported}
+          size="md"
+        />
+      </motion.div>
 
       {/* Input */}
       <motion.div
