@@ -1,0 +1,164 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Lightbulb, Check, X } from "lucide-react";
+import type { Exercise } from "@/types/lesson";
+
+interface FillBlankExerciseProps {
+  exercise: Exercise;
+  onAnswer: (isCorrect: boolean) => void;
+}
+
+export const FillBlankExercise = ({
+  exercise,
+  onAnswer,
+}: FillBlankExerciseProps) => {
+  const [answer, setAnswer] = useState("");
+  const [showHint, setShowHint] = useState(false);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(false);
+
+  const handleSubmit = () => {
+    if (!answer.trim() || hasSubmitted) return;
+
+    // Case-insensitive comparison, trim whitespace
+    const correct =
+      answer.trim().toLowerCase() ===
+      exercise.correctAnswer?.trim().toLowerCase();
+    setIsCorrect(correct);
+    setHasSubmitted(true);
+  };
+
+  const handleContinue = () => {
+    onAnswer(isCorrect);
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      if (hasSubmitted) {
+        handleContinue();
+      } else {
+        handleSubmit();
+      }
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <motion.h2
+        className="text-xl md:text-2xl font-display font-bold text-center"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        {exercise.question}
+      </motion.h2>
+
+      {/* Input */}
+      <motion.div
+        className="max-w-md mx-auto"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+      >
+        <div className="relative">
+          <Input
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            onKeyPress={handleKeyPress}
+            placeholder="Type your answer..."
+            className={`text-lg py-6 text-center ${
+              hasSubmitted
+                ? isCorrect
+                  ? "border-green-500 focus-visible:ring-green-500"
+                  : "border-red-500 focus-visible:ring-red-500"
+                : ""
+            }`}
+            disabled={hasSubmitted}
+          />
+          {hasSubmitted && (
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="absolute right-3 top-1/2 -translate-y-1/2"
+            >
+              {isCorrect ? (
+                <Check className="w-6 h-6 text-green-500" />
+              ) : (
+                <X className="w-6 h-6 text-red-500" />
+              )}
+            </motion.div>
+          )}
+        </div>
+      </motion.div>
+
+      {/* Hint */}
+      {exercise.hint && !hasSubmitted && (
+        <motion.div
+          className="flex justify-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+        >
+          {showHint ? (
+            <div className="bg-muted p-3 rounded-lg text-sm text-muted-foreground flex items-center gap-2">
+              <Lightbulb className="w-4 h-4 text-yellow-500" />
+              {exercise.hint}
+            </div>
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowHint(true)}
+              className="text-muted-foreground gap-2"
+            >
+              <Lightbulb className="w-4 h-4" />
+              Show hint
+            </Button>
+          )}
+        </motion.div>
+      )}
+
+      {/* Feedback */}
+      {hasSubmitted && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className={`p-4 rounded-lg text-center ${
+            isCorrect
+              ? "bg-green-500/20 border border-green-500/50"
+              : "bg-red-500/20 border border-red-500/50"
+          }`}
+        >
+          <p className={`font-bold ${isCorrect ? "text-green-600" : "text-red-600"}`}>
+            {isCorrect ? "🎉 Correct!" : "❌ Not quite!"}
+          </p>
+          {!isCorrect && (
+            <p className="text-sm text-muted-foreground mt-1">
+              The correct answer was:{" "}
+              <span className="font-semibold">{exercise.correctAnswer}</span>
+            </p>
+          )}
+        </motion.div>
+      )}
+
+      {/* Action Button */}
+      <div className="flex justify-center">
+        {!hasSubmitted ? (
+          <Button
+            size="lg"
+            onClick={handleSubmit}
+            disabled={!answer.trim()}
+            className="px-12"
+          >
+            Check
+          </Button>
+        ) : (
+          <Button size="lg" onClick={handleContinue} className="px-12">
+            Continue
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+};

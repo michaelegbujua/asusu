@@ -6,6 +6,8 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { CowrieIcon } from "@/components/ui/CowrieIcon";
+import { supabase } from "@/integrations/supabase/client";
+import { useQuery } from "@tanstack/react-query";
 import { 
   Flame, 
   Trophy, 
@@ -15,7 +17,8 @@ import {
   LogOut, 
   Shield,
   Loader2,
-  ChevronRight
+  ChevronRight,
+  Play
 } from "lucide-react";
 
 const Dashboard = () => {
@@ -43,19 +46,85 @@ const Dashboard = () => {
 
   if (!user) return null;
 
+  // Fetch user's languages and available lessons
+  const { data: userLanguages } = useQuery({
+    queryKey: ["user_languages", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_languages")
+        .select(`*, languages(*)`)
+        .eq("user_id", user.id);
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!user,
+  });
+
+  const { data: userStreaks } = useQuery({
+    queryKey: ["user_streaks", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_streaks")
+        .select("*")
+        .eq("user_id", user.id)
+        .single();
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!user,
+  });
+
+  // Get primary language or first available
+  const primaryLanguage = userLanguages?.find((ul) => ul.is_primary) || userLanguages?.[0];
+
+  const { data: lessons } = useQuery({
+    queryKey: ["lessons", primaryLanguage?.language_id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("lessons")
+        .select("*")
+        .eq("language_id", primaryLanguage?.language_id)
+        .eq("is_published", true)
+        .order("order_index");
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!primaryLanguage?.language_id,
+  });
+
+  const { data: userProgress } = useQuery({
+    queryKey: ["user_progress", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_progress")
+        .select("*")
+        .eq("user_id", user.id);
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!user,
+  });
+
+  const completedLessonIds = new Set(
+    userProgress?.filter((p) => p.completed).map((p) => p.lesson_id) || []
+  );
+
   // Mock data for dashboard
   const stats = {
-    streak: 7,
-    totalXp: 1250,
-    lessonsCompleted: 24,
+    streak: userStreaks?.current_streak || 0,
+    totalXp: userStreaks?.total_xp || 0,
+    lessonsCompleted: userStreaks?.total_lessons || 0,
     dailyGoal: profile?.daily_xp_goal || 30,
     todayXp: 20,
   };
 
-  const languages = [
-    { name: "Yoruba", flag: "🇳🇬", progress: 45, level: "Intermediate" },
-    { name: "Swahili", flag: "🇰🇪", progress: 20, level: "Beginner" },
-  ];
+  const languages = userLanguages?.map((ul) => ({
+    id: ul.language_id,
+    name: (ul.languages as any)?.name || "Unknown",
+    flag: (ul.languages as any)?.flag || "🌍",
+    progress: Math.min(100, ((ul.lessons_completed || 0) / 10) * 100),
+    level: ul.current_level || "beginner",
+  })) || [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -191,11 +260,77 @@ const Dashboard = () => {
           </div>
         </motion.div>
 
+        {/* Available Lessons */}
+        {lessons && lessons.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+            className="mt-8"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-xl font-bold">
+                {primaryLanguage ? (primaryLanguage.languages as any)?.name : ""} Lessons
+              </h2>
+            </div>
+
+            <div className="grid gap-3">
+              {lessons.slice(0, 5).map((lesson, index) => {
+                const isCompleted = completedLessonIds.has(lesson.id);
+                const progress = userProgress?.find((p) => p.lesson_id === lesson.id);
+                
+                return (
+                  <motion.div
+                    key={lesson.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.7 + index * 0.1 }}
+                  >
+                    <Link to={`/lesson/${lesson.id}`}>
+                      <Card className="p-4 hover:shadow-md transition-all cursor-pointer hover:border-primary/50">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                              isCompleted
+                                ? "bg-green-500/20 text-green-600"
+                                : "bg-primary/10 text-primary"
+                            }`}>
+                              {isCompleted ? (
+                                <Trophy className="w-5 h-5" />
+                              ) : (
+                                <Play className="w-5 h-5" />
+                              )}
+                            </div>
+                            <div>
+                              <h3 className="font-display font-bold">{lesson.title}</h3>
+                              <p className="text-sm text-muted-foreground">
+                                {lesson.difficulty} • {lesson.estimated_minutes} min • +{lesson.xp_reward} XP
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {progress?.score && (
+                              <span className="text-sm text-muted-foreground">
+                                {progress.score}%
+                              </span>
+                            )}
+                            <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                          </div>
+                        </div>
+                      </Card>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+
         {/* Continue Learning CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.8 }}
           className="mt-8"
         >
           <Card className="p-6 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
@@ -204,10 +339,21 @@ const Dashboard = () => {
                 <h3 className="font-display text-lg font-bold mb-1">Ready to learn?</h3>
                 <p className="text-muted-foreground">Pick up where you left off</p>
               </div>
-              <Button size="lg" className="gap-2">
-                Continue Lesson
-                <ChevronRight className="w-4 h-4" />
-              </Button>
+              {lessons && lessons.length > 0 ? (
+                <Button size="lg" className="gap-2" asChild>
+                  <Link to={`/lesson/${lessons.find((l) => !completedLessonIds.has(l.id))?.id || lessons[0].id}`}>
+                    Continue Lesson
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
+                </Button>
+              ) : (
+                <Button size="lg" className="gap-2" asChild>
+                  <Link to="/onboarding">
+                    Start Learning
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
+                </Button>
+              )}
             </div>
           </Card>
         </motion.div>
