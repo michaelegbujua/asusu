@@ -4,20 +4,30 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Lightbulb, Check, X, Languages } from "lucide-react";
 import type { Exercise } from "@/types/lesson";
+import { useTTS, getLanguageCode } from "@/hooks/useTTS";
+import { AudioButton } from "@/components/ui/AudioButton";
 
 interface TranslationExerciseProps {
   exercise: Exercise;
   onAnswer: (isCorrect: boolean) => void;
+  languageName?: string;
 }
 
 export const TranslationExercise = ({
   exercise,
   onAnswer,
+  languageName = "en",
 }: TranslationExerciseProps) => {
   const [answer, setAnswer] = useState("");
   const [showHint, setShowHint] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
+  const { speak, isSpeaking, isSupported } = useTTS();
+  const langCode = getLanguageCode(languageName);
+
+  const handleSpeak = (text: string) => {
+    speak(text, { lang: langCode });
+  };
 
   const handleSubmit = () => {
     if (!answer.trim() || hasSubmitted) return;
@@ -65,9 +75,17 @@ export const TranslationExercise = ({
             <Languages className="w-8 h-8 text-primary" />
           </div>
         </div>
-        <h2 className="text-xl md:text-2xl font-display font-bold">
-          {exercise.question}
-        </h2>
+        <div className="flex items-center justify-center gap-2">
+          <h2 className="text-xl md:text-2xl font-display font-bold">
+            {exercise.question}
+          </h2>
+          <AudioButton
+            onClick={() => handleSpeak(exercise.question)}
+            isSpeaking={isSpeaking}
+            isSupported={isSupported}
+            size="md"
+          />
+        </div>
       </motion.div>
 
       {/* Input */}

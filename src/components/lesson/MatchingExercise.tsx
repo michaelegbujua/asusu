@@ -4,20 +4,30 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Check, X, RefreshCw } from "lucide-react";
 import type { Exercise, MatchingPair } from "@/types/lesson";
+import { useTTS, getLanguageCode } from "@/hooks/useTTS";
+import { AudioButton } from "@/components/ui/AudioButton";
 
 interface MatchingExerciseProps {
   exercise: Exercise;
   onAnswer: (isCorrect: boolean) => void;
+  languageName?: string;
 }
 
 export const MatchingExercise = ({
   exercise,
   onAnswer,
+  languageName = "en",
 }: MatchingExerciseProps) => {
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [matches, setMatches] = useState<Record<string, string>>({});
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [results, setResults] = useState<Record<string, boolean>>({});
+  const { speak, isSpeaking, isSupported } = useTTS();
+  const langCode = getLanguageCode(languageName);
+
+  const handleSpeak = (text: string, isNative: boolean = true) => {
+    speak(text, { lang: isNative ? langCode : "en" });
+  };
 
   // Shuffle right side options
   const shuffledRight = useMemo(() => {
@@ -148,17 +158,27 @@ export const MatchingExercise = ({
                 }
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-medium">{pair.left}</span>
-                  {matches[pair.id] && !hasSubmitted && (
-                    <RefreshCw className="w-4 h-4 text-muted-foreground" />
-                  )}
-                  {hasSubmitted && (
-                    results[pair.id] ? (
-                      <Check className="w-5 h-5 text-green-500" />
-                    ) : (
-                      <X className="w-5 h-5 text-red-500" />
-                    )
-                  )}
+                  <div className="flex items-center gap-1">
+                    <span className="font-medium">{pair.left}</span>
+                    <AudioButton
+                      onClick={() => handleSpeak(pair.left, true)}
+                      isSpeaking={isSpeaking}
+                      isSupported={isSupported}
+                      size="sm"
+                    />
+                  </div>
+                  <div className="flex items-center gap-1">
+                    {matches[pair.id] && !hasSubmitted && (
+                      <RefreshCw className="w-4 h-4 text-muted-foreground" />
+                    )}
+                    {hasSubmitted && (
+                      results[pair.id] ? (
+                        <Check className="w-5 h-5 text-green-500" />
+                      ) : (
+                        <X className="w-5 h-5 text-red-500" />
+                      )
+                    )}
+                  </div>
                 </div>
                 {matches[pair.id] && (
                   <div className="mt-2 text-sm text-primary">
@@ -183,7 +203,15 @@ export const MatchingExercise = ({
                 className={getRightCardClasses(pair.right)}
                 onClick={() => handleRightClick(pair.right)}
               >
-                <span className="font-medium">{pair.right}</span>
+                <div className="flex items-center gap-1">
+                  <span className="font-medium">{pair.right}</span>
+                  <AudioButton
+                    onClick={() => handleSpeak(pair.right, false)}
+                    isSpeaking={isSpeaking}
+                    isSupported={isSupported}
+                    size="sm"
+                  />
+                </div>
               </Card>
             </motion.div>
           ))}
