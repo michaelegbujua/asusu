@@ -293,7 +293,7 @@ export const LanguageSelectionStep = ({ onNext, onBack }: LanguageSelectionStepP
       </AnimatePresence>
 
       {/* Navigation */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between relative z-20">
         <Button variant="ghost" onClick={onBack} className="gap-2">
           <ArrowLeft className="w-4 h-4" />
           Back
