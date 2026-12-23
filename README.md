@@ -1,4 +1,51 @@
 # Welcome to your Lovable project
+ INTRODUCTION
+# Asusu
+
+Asusu is a prototype concept for an African language learning app that teaches language together with history, folklore, and culture.
+
+## Why Asusu?
+
+Many African languages are poorly represented in language-learning technology. Asusu is designed for young Africans, including those in the diaspora, who want to reconnect with their heritage languages, as well as linguistics students and language enthusiasts.
+
+The idea is personal: although Igbo is my ancestral language, I grew up in Port Harcourt, where it is rarely used for everyday communication, so I am not fluent in it.
+
+## Current Status
+
+This repository contains an early prototype and MVP (Minimum Viable Product) design created with Lovable, an AI-assisted prototyping tool. It is a concept prototype, not a finished production app.
+
+## MVP Design Includes
+
+- Language selection, starting with languages such as Igbo, Hausa, and Yoruba
+- Structured lessons: greetings, everyday phrases, pronunciation, and grammar basics
+- Translation and speaking practice
+- A Culture Hub with history, folklore, proverbs, and festivals
+- Gamification: XP, daily streaks, badges, and progress tracking
+
+## Future Direction
+
+- Quality datasets for low-resource African languages
+- Native-speaker audio and pronunciation feedback
+- Speech technology adapted to African languages
+- Community features with native speakers
+
+## Author
+
+Michael Egbujua C.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Project info
 
